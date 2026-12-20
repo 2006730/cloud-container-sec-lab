@@ -1,0 +1,18 @@
+{
+  "name": "Ubuntu",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4.1.4": {},
+    "ghcr.io/devcontainers/features/kubectl-helm-minikube:1.3.2": {},
+    "ghcr.io/aquasecurity/trivy-in-devcontainers:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "ms-kubernetes-tools.vscode-kubernetes-tools"
+      ]
+    }
+  },
+  "postCreateCommand": "curl -fsSLo ./kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64 && curl -fsSLo ./kind.sha256sum https://k8s.io && sha256sum -c kind.sha256sum && chmod +x ./kind && sudo mv ./kind /usr/local/bin/kind && rm -f kind.sha256sum"
+}
